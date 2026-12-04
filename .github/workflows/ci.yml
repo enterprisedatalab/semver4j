@@ -1,0 +1,31 @@
+# Pull request and push checks on release branches. Same reusable workflow, without release.
+# The permissions match release.yml because a called workflow may not ask for more than its caller
+# grants, even for jobs it skips (UNVERIFIED for skipped jobs, kept equal to be safe).
+name: ci
+
+on:
+  pull_request:
+    branches:
+      - "release/**"
+  push:
+    branches:
+      - "release/**"
+  # The first run of a new mirror is started by hand, because Actions are off while the mirror is
+  # pushed: gh workflow run ci.yml --repo <organisation>/<mirror> --ref release/<version>
+  workflow_dispatch:
+
+# Wider than a plain build needs, on purpose: GitHub checks a called workflow's job permissions
+# before it runs, skipped jobs included, and refuses the run if the caller grants less. The
+# attest and release jobs of maven.yml only run with release: true. Each job of maven.yml
+# narrows its own token (contents: read for the build, plus id-token: write for its download
+# token of the artefact repository). Review finding 26 of 2026-11-30, kept.
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@4d049bf4861ce7c40b6146b49439fdd3ce28ce12
+    with:
+      release: false

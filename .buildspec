@@ -1,0 +1,28 @@
+# Reproducible Central buildspec format (github.com/jvm-repo-rebuild/reproducible-central).
+# Written by mirror-create.sh from the manifest. Review before the first build.
+groupId=com.vdurmont
+artifactId=semver4j
+version=3.1.0
+display=${groupId}:${artifactId}
+
+gitRepo=https://github.com/Enterprisedatalab/semver4j.git
+gitTag=upstream/v3.1.0
+
+tool=mvn-3.9.11
+jdk=8
+# Exact JDK, checked by SHA-256 in CI (manifest/toolchains.tsv). No floating versions.
+jdkUrl=https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
+jdkSha256=27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095
+newline=lf
+umask=022
+
+command="mvn -B -ntp clean install -DskipTests -Dgpg.skip -Dmaven.javadoc.skip"
+buildinfo=target/${artifactId}-${version}.buildinfo
+
+# Our fields. Reproducible Central ignores unknown keys.
+upstreamRepo=https://github.com/vdurmont/semver4j
+upstreamTag=v3.1.0
+upstreamCommit=88912638db3f6112a2b345f1638ced33a0a606e1
+edlVersion=3.1.0-0.edl.1
+edlArtefacts=com.vdurmont:semver4j
+edlBuildTool=false
