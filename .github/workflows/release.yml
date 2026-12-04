@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   release:
-    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@4d049bf4861ce7c40b6146b49439fdd3ce28ce12
+    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@797871ad3c1c4940c405bf4a6e6fedd01a0b7e43
     with:
       release: true
     # The signing keys are secrets of the `release` environment. A called workflow sees an
