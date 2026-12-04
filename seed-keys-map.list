@@ -1,0 +1,20 @@
+# Signature exceptions for this mirror's build (decision C6). Read by the shared CI workflows.
+# Every dependency and plugin must be signed by the organisation key. The catch all line for our
+# key is added by CI. List here ONLY files we did not build, one per line, exact version and the
+# key that signed it (or noSig). A binary from Maven Central is never listed here. The first CI
+# run of a mirror fails and prints the refused artefacts in the job summary. Build them first, or
+# list one with its source after review.
+# Gradle checksum only entries are listed here as group:name:version too.
+#
+# Each line has a source comment above it, which CI requires and copies into the SBOM:
+#   google          a Google Assured OSS build of the exact version, also pinned by hash in
+#                   trusted-checksums/. Google's key or noSig (UNVERIFIED which).
+#   bootstrap-once  a tool that needs itself to build, one recorded copy used to build ours.
+#                   Allowed only when .buildspec says edlBuildTool=true. Removed once ours exists.
+#   unbuilt         a dependency with no buildable source, a bug. The comment carries the link of
+#                   its bug issue. Upstream's key, or noSig.
+#
+# # source: bootstrap-once the plugin that builds the compiler plugin
+# org.apache.maven.plugins:maven-compiler-plugin:3.14.0 = 0x<upstream key fingerprint>
+#
+# Format: pgpverify-maven-plugin keys map (https://www.simplify4u.org/pgpverify-maven-plugin/).

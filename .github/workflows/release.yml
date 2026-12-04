@@ -1,0 +1,29 @@
+# Release: a signed tag edl/<upstream version>-0.edl.<N> on a release branch.
+# A project with more than 5,000 files to publish also gets part tags
+# edl/<version>/part-<n>, n from 2, at the same commit, with release-parts.txt on the branch
+# saying which files go in which part. Each tag publishes its own part.
+# Everything runs in the shared reusable workflow. Signing waits for approval of the
+# `release` environment by a maintainer.
+# CI_WORKFLOWS_SHA and maven.yml are filled in when the mirror is created (gradle.yml for Gradle builds).
+name: release
+
+on:
+  push:
+    tags:
+      - "edl/*"
+      - "edl/*/part-*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@4d049bf4861ce7c40b6146b49439fdd3ce28ce12
+    with:
+      release: true
+    # The signing keys are secrets of the `release` environment. A called workflow sees an
+    # environment secret only when the caller passes it, else it is an empty string (GitHub Docs,
+    # "Reuse workflows"). Only the release job, which names the environment, receives them.
+    secrets: inherit

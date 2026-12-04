@@ -1,0 +1,9 @@
+# Tests skipped in this mirror's build. Public on purpose. Read by the shared CI workflows.
+# Every upstream test runs (the full suite) unless a pattern here excludes it. Each pattern has a
+# comment line right above it with the reason and the issue that tracks it, or CI fails:
+#
+# # reason: needs network access to a public test server issue: https://github.com/<org>/<mirror>/issues/<n>
+# **/NetworkTest.java
+#
+# Maven: surefire and failsafe exclude patterns. Gradle: a test filter pattern such as
+# org.example.NetworkTest. Lines starting with # are comments.
