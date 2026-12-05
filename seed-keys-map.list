@@ -383,3 +383,47 @@ org.sonatype.plexus:plexus-sec-dispatcher:1.3 = 0x9FFED7A118D45A44E4A1E47130E6F8
 org.sonatype.sisu:sisu-guice:3.2.3 = 0xE78AA45938D10249E08CC1C752E6585E0102B84D
 # source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
 org.tukaani:xz:1.9 = 0x3690C240CE51B4670D30AD1C38EE757D69184620
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+aopalliance:aopalliance:1.0 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+com.google.code.findbugs:jsr305:2.0.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+com.google.collections:google-collections:1.0 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-beanutils:commons-beanutils:1.7.0 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-chain:commons-chain:1.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-digester:commons-digester:1.8 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-httpclient:commons-httpclient:2.0.2 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-logging:commons-logging-api:1.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+commons-logging:commons-logging:1.0.4 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+de.zeigermann.xml:xml-im-exporter:1.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+dom4j:dom4j:1.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+javax.inject:javax.inject:1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+jdom:jdom:1.0 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+junit:junit:3.8.2 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+log4j:log4j:1.2.12 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+org.apache.maven.wagon:wagon-provider-api:1.0-beta-2 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+org.apache.maven.wagon:wagon-webdav:1.0-beta-2 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+org.codehaus.plexus:plexus-classworlds:2.2.2 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+org.codehaus.plexus:plexus-i18n:1.0-beta-10 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+org.codehaus.plexus:plexus-utils:1.5.1 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+oro:oro:2.0.8 = noSig
+# source: deferred-tool a Maven plugin's dependency that upstream never signed: its trusted checksum pins it
+slide:slide-webdavlib:2.1 = noSig
