@@ -1,9 +1,9 @@
 # Signature exceptions for this mirror's build (decision C6). Read by the shared CI workflows.
 # Every dependency and plugin must be signed by the organisation key. The catch all line for our
 # key is added by CI. List here ONLY files we did not build, one per line, exact version and the
-# key that signed it (or noSig). A binary from Maven Central is never listed here. The first CI
-# run of a mirror fails and prints the refused artefacts in the job summary. Build them first, or
-# list one with its source after review.
+# key that signed it (or noSig). Nothing a released jar needs to compile or run is ever listed
+# here: CI checks it. The first CI run of a mirror fails and prints the refused artefacts in the
+# job summary. Build them first, or list one with its source after review.
 # Gradle checksum only entries are listed here as group:name:version too.
 #
 # Each line has a source comment above it, which CI requires and copies into the SBOM:
@@ -13,8 +13,373 @@
 #                   Allowed only when .buildspec says edlBuildTool=true. Removed once ours exists.
 #   unbuilt         a dependency with no buildable source, a bug. The comment carries the link of
 #                   its bug issue. Upstream's key, or noSig.
+#   deferred-tool   a Maven plugin, or what only a plugin needs: we build those last (owner decision
+#                   133). Upstream's key, exact coordinates. CI refuses one on the project's classpath.
+#   test-only       what only the tests need (owner decision 135). Upstream's key, exact
+#                   coordinates. CI refuses one on the compile or runtime classpath.
 #
 # # source: bootstrap-once the plugin that builds the compiler plugin
 # org.apache.maven.plugins:maven-compiler-plugin:3.14.0 = 0x<upstream key fingerprint>
 #
 # Format: pgpverify-maven-plugin keys map (https://www.simplify4u.org/pgpverify-maven-plugin/).
+
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.github.luben:zstd-jni:1.5.5-11 = 0x9AC5712CABE9635B65663AB0711C0A9A896FE336
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.google.guava:guava:16.0.1 = 0x56ED3B4843DAACC79DE555557457CA33C3CE9E15
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.thoughtworks.qdox:qdox:2.0.3 = 0xB02137D875D833D9B23392ECAE5A7FB608A0221C
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-all:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-abbreviation:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-admonition:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-anchorlink:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-aside:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-attributes:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-autolink:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-definition:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-emoji:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-enumerated-reference:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-escaped-character:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-footnotes:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gfm-issues:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gfm-strikethrough:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gfm-tables:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gfm-tasklist:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gfm-users:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-gitlab:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-ins:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-jekyll-front-matter:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-jekyll-tag:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-macros:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-media-tags:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-superscript:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-tables:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-toc:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-typographic:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-wikilink:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-xwiki-macros:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-yaml-front-matter:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-ext-youtube-embedded:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-formatter:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-html-parser:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-jira-converter:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-profile-pegdown:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-util:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark-youtrack-converter:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+com.vladsch.flexmark:flexmark:0.42.14 = 0x4008F9DFF7DBC968F35F9E712642156411CCE8B3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-codec:commons-codec:1.11 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-codec:commons-codec:1.16.1 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-collections:commons-collections:3.2.2 = 0x0CC641C3A62453AB390066C4A41F13C999945293
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-io:commons-io:2.11.0 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-io:commons-io:2.15.1 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-io:commons-io:2.16.1 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-io:commons-io:2.6 = 0xCD5464315F0B98C77E6E8ECD9DAADC1C9FCC82D0
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-lang:commons-lang:2.4 = 0x636DE9055C4C75C7BD9830771241BC872C5E4EC0
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+commons-logging:commons-logging:1.2 = 0x0CC641C3A62453AB390066C4A41F13C999945293
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+javax.annotation:javax.annotation-api:1.2 = 0x4F7E32D440EF90A83011A8FC6425559C47CC79C4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+javax.enterprise:cdi-api:1.2 = 0xF2F5A9AFBD6C3FAE324194DCB00369BF54A1AC32
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+javax.servlet:javax.servlet-api:3.1.0 = 0x4F7E32D440EF90A83011A8FC6425559C47CC79C4
+# source: test-only semver4j 3.1.0's tests need it
+junit:junit:4.12 = 0x58E79B6ABC762159DC0B1591164BD2247B936711
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-compress:1.20 = 0xCE8075A251547BEE249BC151A2115AE15F6B8B72
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-compress:1.26.1 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-lang3:3.12.0 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-lang3:3.14.0 = 0x2DB4F1EF0FA761ECC4EA935C86FDC7E2A11262CB
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-lang3:3.8.1 = 0xB6E73D84EA4FCC47166087253FAAD2CD5ECBB314
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.commons:commons-text:1.3 = 0xB6E73D84EA4FCC47166087253FAAD2CD5ECBB314
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.httpcomponents:httpclient:4.5.13 = 0x0785B3EFF60B1B1BEA94E0BB7C25280EAE63EBE5
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.httpcomponents:httpcore:4.4.14 = 0x0785B3EFF60B1B1BEA94E0BB7C25280EAE63EBE5
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-core:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-decoration-model:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-integration-tools:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-logging-api:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-apt:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-confluence:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-docbook-simple:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-fml:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-markdown:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-twiki:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-xdoc:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-xhtml5:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-module-xhtml:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-sink-api:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-site-renderer:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.doxia:doxia-skin-model:1.11.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-clean-plugin:3.2.0 = 0xAE9E53FC28FF2AB1012273D0BF1518E0160788A2
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-compiler-plugin:3.1 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-deploy-plugin:3.1.2 = 0x88BE34F94BDB2B5357044E2E3A387D43964143E3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-install-plugin:3.1.2 = 0x88BE34F94BDB2B5357044E2E3A387D43964143E3
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-jar-plugin:3.4.1 = 0x84789D24DF77A32433CE1F079EB80E92EB2135B1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-resources-plugin:3.3.1 = 0x29BEA2A645F2D6CED7FB12E02B172E3E156466E8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-site-plugin:3.12.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.plugins:maven-surefire-plugin:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.reporting:maven-reporting-api:3.1.1 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.reporting:maven-reporting-exec:1.6.0 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.resolver:maven-resolver-api:1.9.18 = 0x29BEA2A645F2D6CED7FB12E02B172E3E156466E8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.resolver:maven-resolver-util:1.9.18 = 0x29BEA2A645F2D6CED7FB12E02B172E3E156466E8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:file-management:3.1.0 = 0x29BEA2A645F2D6CED7FB12E02B172E3E156466E8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:maven-common-artifact-filters:3.1.1 = 0x32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:maven-filtering:3.3.1 = 0x29BEA2A645F2D6CED7FB12E02B172E3E156466E8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:maven-shared-incremental:1.1 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:maven-shared-utils:0.1 = 0x47063E8BA7A6450E4A52E7AE466CAED6E0747D50
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.shared:maven-shared-utils:3.3.4 = 0x82C9EC0E52C47A936A849E0113D979595E6D01E1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:maven-surefire-common:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-api:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-booter:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-extensions-api:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-extensions-spi:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-logger-api:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven.surefire:surefire-shared-utils:3.2.5 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-aether-provider:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-archiver:3.5.2 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-archiver:3.6.2 = 0x84789D24DF77A32433CE1F079EB80E92EB2135B1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-artifact-manager:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-artifact:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-artifact:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-core:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-core:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-error-diagnostics:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-model-builder:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-model:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-model:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-monitor:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-plugin-api:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-plugin-api:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-plugin-descriptor:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-plugin-parameter-documenter:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-plugin-registry:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-profile:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-project:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-repository-metadata:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-repository-metadata:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-settings-builder:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-settings:2.0.9 = 0x998AF0E2B935996F5CEBD56B9B1FDA9F3C062231
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-settings:3.2.5 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.maven:maven-toolchain:1.0 = 0x2E795B761F5B3B39CA46E48C66F196CA727DE1C5
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.velocity:velocity-tools:2.0 = 0x7B9751FC3F01F134F476464CD0EB627D4885CED1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.velocity:velocity:1.7 = 0x7B9751FC3F01F134F476464CD0EB627D4885CED1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.xbean:xbean-reflect:3.4 = 0xEA23DB1360D9029481E7F2EFECDFEA3CB4493B94
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.apache.xbean:xbean-reflect:3.7 = 0x223D3A74B068ECA354DC385CE126833F9CF64915
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-archiver:4.2.7 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-archiver:4.9.2 = 0x84789D24DF77A32433CE1F079EB80E92EB2135B1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-classworlds:2.5.2 = 0xFB11D4BB7B244678337AAD8BC7BF26D0BB617866
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-compiler-api:2.2 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-compiler-javac:2.2 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-compiler-manager:2.2 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-component-annotations:1.5.5 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-component-annotations:2.1.1 = 0x32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-container-default:1.5.5 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-container-default:2.1.0 = 0xFA77DCFEF2EE6EB2DEBEDD2C012579464D01C06A
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-interpolation:1.26 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-interpolation:1.27 = 0x32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-io:3.2.0 = 0xFA77DCFEF2EE6EB2DEBEDD2C012579464D01C06A
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-io:3.4.2 = 0x32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-java:1.2.0 = 0x32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-utils:3.4.2 = 0x6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-utils:3.5.1 = 0xF254B35617DC255D9344BCFA873A8E86B4372146
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-utils:4.0.1 = 0x84789D24DF77A32433CE1F079EB80E92EB2135B1
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-velocity:1.2 = 0x190D5A957FF22273E601F7A7C92C5FEC70161C62
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.codehaus.plexus:plexus-xml:3.0.0 = 0xFA77DCFEF2EE6EB2DEBEDD2C012579464D01C06A
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.aether:aether-api:1.0.0.v20140518 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.aether:aether-impl:1.0.0.v20140518 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.aether:aether-spi:1.0.0.v20140518 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.aether:aether-util:1.0.0.v20140518 = 0xBA926F64CA647B6D853A38672E2010F8A7FF4A41
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-http:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-io:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-security:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-server:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-servlet:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-util-ajax:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-util:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-webapp:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.jetty:jetty-xml:9.4.46.v20220331 = 0x5989BAF76217B843D66BE55B2D0E1FB8FE4B68B4
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.sisu:org.eclipse.sisu.inject:0.3.5 = 0xCF17E92C9FFA55316B5DB83901D734EE5EE9C3F8
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.eclipse.sisu:org.eclipse.sisu.plexus:0.3.5 = 0xCF17E92C9FFA55316B5DB83901D734EE5EE9C3F8
+# source: test-only semver4j 3.1.0's tests need it
+org.hamcrest:hamcrest-core:1.3 = 0x4DB1A49729B053CAF015CEE9A6ADFC93EF34893E
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.iq80.snappy:snappy:0.4 = 0x9E93DB1192CEE3D3B581AABB37E9D58EA4598641
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.jsoup:jsoup:1.10.2 = 0xF3184BCD55F4D016E30D4C9BF42E87F9665015C9
+# source: test-only semver4j 3.1.0's tests need it
+org.mockito:mockito-all:1.10.19 = 0xCC4483CD6A3EB2939B948667A1B4460D8BA7B9AF
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.nibor.autolink:autolink:0.6.0 = 0x624B96CEB9896889C97B258F7DC3076FE22D4F88
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.ow2.asm:asm:9.6 = 0xA5BD02B93E7A40482EB1D66A5F69AD087600B22C
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.slf4j:slf4j-api:1.7.36 = 0x475F3B8E59E6E63AA78067482C7B12F2A511E325
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.sonatype.plexus:plexus-build-api:0.0.7 = 0x2BCBDD0F23EA1CAFCC11D4860374CF2E8DD1BDFD
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.sonatype.plexus:plexus-cipher:1.4 = 0x9FFED7A118D45A44E4A1E47130E6F80434A72A7F
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.sonatype.plexus:plexus-sec-dispatcher:1.3 = 0x9FFED7A118D45A44E4A1E47130E6F80434A72A7F
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.sonatype.sisu:sisu-guice:3.2.3 = 0xE78AA45938D10249E08CC1C752E6585E0102B84D
+# source: deferred-tool a Maven plugin or what only a plugin needs, refused on the first run
+org.tukaani:xz:1.9 = 0x3690C240CE51B4670D30AD1C38EE757D69184620
