@@ -26,6 +26,6 @@ permissions:
 
 jobs:
   build:
-    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@797871ad3c1c4940c405bf4a6e6fedd01a0b7e43
+    uses: Enterprisedatalab/ci-workflows/.github/workflows/maven.yml@6cb2e73e3b838d97c220e20aa6082abc26a3e5f6
     with:
       release: false
